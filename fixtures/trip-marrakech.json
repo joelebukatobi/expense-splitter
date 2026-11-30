@@ -1,0 +1,34 @@
+{
+  "group": "Marrakech Trip 2026",
+  "currency": "USD",
+  "members": [
+    { "id": "amina", "name": "Amina Haddad" },
+    { "id": "ben", "name": "Ben Carter" },
+    { "id": "chloe", "name": "Chloe Martin" },
+    { "id": "dani", "name": "Dani Silva" },
+    { "id": "ethan", "name": "Ethan Brooks" },
+    { "id": "farah", "name": "Farah Osman" }
+  ],
+  "expenses": [
+    { "id": "t1", "date": "2026-03-01", "category": "lodging", "description": "Riad villa", "amountCents": 180000, "paidBy": "amina", "split": { "kind": "shares", "shares": { "amina": 1, "ben": 1, "chloe": 1, "dani": 1, "ethan": 1, "farah": 1 } } },
+    { "id": "t2", "date": "2026-03-01", "category": "transport", "description": "Return flights", "amountCents": 240000, "paidBy": "ben", "split": { "kind": "exact", "amounts": { "amina": 40000, "ben": 40000, "chloe": 40000, "dani": 40000, "ethan": 40000, "farah": 40000 } } },
+    { "id": "t3", "date": "2026-03-02", "category": "dining", "description": "Welcome dinner", "amountCents": 21600, "paidBy": "chloe", "split": { "kind": "equal", "members": ["amina", "ben", "chloe", "dani", "ethan", "farah"] } },
+    { "id": "t4", "date": "2026-03-02", "category": "transport", "description": "Airport taxi", "amountCents": 8400, "paidBy": "dani", "split": { "kind": "exact", "amounts": { "amina": 2800, "ben": 2800, "chloe": 2800, "dani": 0, "ethan": 0, "farah": 0 } } },
+    { "id": "t5", "date": "2026-03-03", "category": "activities", "description": "Museum entry", "amountCents": 9000, "paidBy": "ethan", "split": { "kind": "equal", "members": ["amina", "ben", "chloe", "dani", "ethan", "farah"] } },
+    { "id": "t6", "date": "2026-03-03", "category": "dining", "description": "Rooftop lunch", "amountCents": 13500, "paidBy": "farah", "split": { "kind": "percent", "percents": { "amina": 20, "ben": 20, "chloe": 20, "dani": 20, "ethan": 10, "farah": 10 } } },
+    { "id": "t7", "date": "2026-03-04", "category": "activities", "description": "Souk guide", "amountCents": 6700, "paidBy": "amina", "split": { "kind": "equal", "members": ["amina", "ben", "chloe", "dani", "ethan", "farah"] } },
+    { "id": "t8", "date": "2026-03-04", "category": "dining", "description": "Dinner refund", "amountCents": -3000, "paidBy": "chloe", "split": { "kind": "equal", "members": ["amina", "ben", "chloe", "dani", "ethan", "farah"] } },
+    { "id": "t9", "date": "2026-03-05", "category": "activities", "description": "Camel ride", "amountCents": 15000, "paidBy": "ben", "split": { "kind": "shares", "shares": { "amina": 1, "ben": 0, "chloe": 1, "dani": 1, "ethan": 1, "farah": 0 } } },
+    { "id": "t10", "date": "2026-03-05", "category": "transport", "description": "Taxi to desert", "amountCents": 7200, "paidBy": "ethan", "split": { "kind": "exact", "amounts": { "ethan": 3600, "farah": 3600 } } },
+    { "id": "t11", "date": "2026-03-06", "category": "groceries", "description": "Market snacks", "amountCents": 4320, "paidBy": "dani", "split": { "kind": "equal", "members": ["amina", "ben", "chloe", "dani", "ethan", "farah"] } },
+    { "id": "t12", "date": "2026-03-06", "category": "dining", "description": "Group dinner", "amountCents": 18900, "paidBy": "farah", "split": { "kind": "equal", "members": ["amina", "ben", "chloe", "dani", "ethan", "farah"] } },
+    { "id": "t13", "date": "2026-03-07", "category": "lodging", "description": "City hotel tax", "amountCents": 9600, "paidBy": "amina", "split": { "kind": "shares", "shares": { "amina": 1, "ben": 1, "chloe": 1, "dani": 1, "ethan": 1, "farah": 1 } } },
+    { "id": "t14", "date": "2026-03-07", "category": "groceries", "description": "Bottled water", "amountCents": 1800, "paidBy": "ben", "split": { "kind": "equal", "members": ["amina", "ben", "chloe", "dani", "ethan", "farah"] } },
+    { "id": "t15", "date": "2026-03-08", "category": "utilities", "description": "SIM cards", "amountCents": 3600, "paidBy": "chloe", "split": { "kind": "exact", "amounts": { "ben": 1200, "chloe": 1200, "farah": 1200 } } },
+    { "id": "t16", "date": "2026-03-08", "category": "lodging", "description": "Villa partial refund", "amountCents": -18000, "paidBy": "amina", "split": { "kind": "shares", "shares": { "amina": 1, "ben": 1, "chloe": 1, "dani": 1, "ethan": 1, "farah": 1 } } },
+    { "id": "t17", "date": "2026-03-09", "category": "dining", "description": "Restaurant tip", "amountCents": 2200, "paidBy": "dani", "split": { "kind": "equal", "members": ["amina", "ben", "chloe", "dani", "ethan", "farah"] } },
+    { "id": "t18", "date": "2026-03-09", "category": "transport", "description": "Station taxi split", "amountCents": 5600, "paidBy": "ethan", "split": { "kind": "percent", "percents": { "amina": 0, "ben": 25, "chloe": 25, "dani": 25, "ethan": 25, "farah": 0 } } },
+    { "id": "t19", "date": "2026-03-10", "category": "shopping", "description": "Souvenirs", "amountCents": 7400, "paidBy": "dani", "split": { "kind": "exact", "amounts": { "dani": 2400, "ethan": 5000 } } },
+    { "id": "t20", "date": "2026-03-10", "category": "dining", "description": "Farewell dinner", "amountCents": 20400, "paidBy": "farah", "split": { "kind": "equal", "members": ["amina", "ben", "chloe", "dani", "ethan", "farah"] } }
+  ]
+}
