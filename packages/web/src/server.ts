@@ -1,15 +1,7 @@
 import { createServer } from 'node:http';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import {
-  applyTransfers,
-  computeBalances,
-  computeOwed,
-  settle,
-  type Balance,
-  type Ledger,
-  type Transfer,
-} from '@splitledger/core';
+import { computeBalances, settle, type Ledger } from '@splitledger/core';
 
 const PORT = Number(process.env.PORT ?? 3000);
 const ROOT = resolve(__dirname, '../../..');
@@ -20,49 +12,14 @@ const FIXTURES: Record<string, string> = {
   trip: 'fixtures/trip-marrakech.json',
 };
 
-interface Check {
-  label: string;
-  ok: boolean;
-}
-
-function appChecks(ledger: Ledger, balances: Balance[], transfers: Transfer[]): Check[] {
-  const net = balances.reduce((s, b) => s + b.netCents, 0);
-  const splitsTieOut = ledger.expenses.every((expense) => {
-    const owed = computeOwed(expense);
-    return Object.values(owed).reduce((s, v) => s + v, 0) === expense.amountCents;
-  });
-  const settled = applyTransfers(balances, transfers).every((b) => b.netCents === 0);
-  return [
-    { label: 'Balances sum to zero', ok: net === 0 },
-    { label: 'Every expense split ties out', ok: splitsTieOut },
-    { label: 'Settlement zeroes every balance', ok: settled },
-  ];
-}
-
-function devcontainer(): { ran: boolean; passedAt: string | null } {
-  const marker = join(ROOT, 'out/devcontainer-pass.json');
-  if (!existsSync(marker)) return { ran: false, passedAt: null };
-  try {
-    const info = JSON.parse(readFileSync(marker, 'utf8')) as { passedAt?: string };
-    return { ran: true, passedAt: info.passedAt ?? null };
-  } catch {
-    return { ran: false, passedAt: null };
-  }
-}
-
 function summary(ledger: Ledger): unknown {
   const balances = computeBalances(ledger.members, ledger.expenses);
-  const transfers = settle(balances);
-  const checks = appChecks(ledger, balances, transfers);
   return {
     group: ledger.group,
     currency: ledger.currency,
     members: ledger.members,
     balances,
-    transfers,
-    checks,
-    ok: checks.every((c) => c.ok),
-    devcontainer: devcontainer(),
+    transfers: settle(balances),
   };
 }
 

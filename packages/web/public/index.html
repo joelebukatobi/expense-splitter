@@ -12,9 +12,7 @@
         --muted: #6b7280;
         --line: #e5e7eb;
         --green: #15803d;
-        --green-bg: #e8f5ec;
         --red: #b42318;
-        --red-bg: #fdecea;
         --accent: #334155;
       }
       * { box-sizing: border-box; }
@@ -45,17 +43,6 @@
       th, td { text-align: left; padding: 8px 0; border-bottom: 1px dashed var(--line); }
       th { font-weight: 600; color: var(--muted); font-size: 13px; }
       td.amount { text-align: right; font-variant-numeric: tabular-nums; }
-      .check { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
-      .dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
-      .ok .dot { background: var(--green); }
-      .pending .dot { background: var(--red); }
-      .ok .tag { color: var(--green); }
-      .pending .tag { color: var(--red); }
-      .tag { margin-left: auto; font-size: 12px; font-weight: 600; }
-      .banner { margin: 0 0 8px; padding: 12px 16px; border-radius: 10px; font-weight: 600; }
-      .banner.ok { background: var(--green-bg); color: var(--green); }
-      .banner.pending { background: var(--red-bg); color: var(--red); }
-      .banner.muted-banner { background: #eef1f4; color: var(--muted); font-weight: 500; }
       .muted { color: var(--muted); }
       @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
     </style>
@@ -67,8 +54,6 @@
         <span class="muted" id="group"></span>
       </header>
       <p class="sub">Split group expenses in integer cents, then settle up with the fewest transfers.</p>
-
-      <div id="dc-banner" class="banner muted-banner" hidden></div>
 
       <div class="tabs" role="group" aria-label="Fixture">
         <button data-fixture="roommates" aria-pressed="true">Roommates</button>
@@ -86,14 +71,8 @@
             <thead><tr><th>From</th><th>To</th><th class="amount">Amount</th></tr></thead>
             <tbody id="settlement"></tbody>
           </table>
-          <div id="app-banner" class="banner"></div>
         </section>
       </div>
-
-      <section class="card" style="margin-top:16px">
-        <h2>Checks</h2>
-        <div id="app-checks"></div>
-      </section>
     </main>
 
     <script>
@@ -111,36 +90,6 @@
         r.textContent = right;
         row.append(l, r);
         parent.appendChild(row);
-      }
-
-      function renderChecks(parent, checks) {
-        parent.textContent = '';
-        for (const check of checks) {
-          const item = document.createElement('div');
-          item.className = 'check ' + (check.ok ? 'ok' : 'pending');
-          const dot = document.createElement('span');
-          dot.className = 'dot';
-          const label = document.createElement('span');
-          label.textContent = check.label;
-          const tag = document.createElement('span');
-          tag.className = 'tag';
-          tag.textContent = check.ok ? 'PASS' : 'FAIL';
-          item.append(dot, label, tag);
-          parent.appendChild(item);
-        }
-      }
-
-      function renderDevcontainer(info) {
-        const el = document.getElementById('dc-banner');
-        el.hidden = false;
-        if (info && info.ran) {
-          const when = info.passedAt ? ' · ' + new Date(info.passedAt).toLocaleString() : '';
-          el.className = 'banner ok';
-          el.textContent = 'Dev container smoke test passed' + when;
-        } else {
-          el.className = 'banner muted-banner';
-          el.textContent = 'Dev container smoke test has not run yet.';
-        }
       }
 
       function render(data) {
@@ -181,15 +130,6 @@
             settlement.appendChild(tr);
           }
         }
-
-        const banner = document.getElementById('app-banner');
-        banner.className = 'banner ' + (data.ok ? 'ok' : 'pending');
-        banner.textContent = data.ok
-          ? 'RECONCILED — balances tie out and the settlement zeroes everyone.'
-          : 'NOT RECONCILED — see failing checks.';
-
-        renderChecks(document.getElementById('app-checks'), data.checks);
-        renderDevcontainer(data.devcontainer);
       }
 
       let fixture = 'roommates';
@@ -205,11 +145,7 @@
 
       async function load() {
         const res = await fetch('/api/summary?fixture=' + encodeURIComponent(fixture));
-        if (!res.ok) {
-          document.getElementById('app-banner').className = 'banner pending';
-          document.getElementById('app-banner').textContent = 'Could not load summary.';
-          return;
-        }
+        if (!res.ok) return;
         render(await res.json());
       }
 
