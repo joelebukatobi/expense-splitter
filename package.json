@@ -9,7 +9,8 @@
     "test:watch": "vitest",
     "run:cli": "npm run build && node packages/cli/dist/main.js",
     "verify": "npm run build && node packages/cli/dist/verify.js",
-    "web": "npm run build && node packages/web/dist/server.js"
+    "web": "npm run build && node packages/web/dist/server.js",
+    "smoke": "npm run build && npm test && node scripts/smoke.js"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

@@ -39,22 +39,15 @@ function appChecks(ledger: Ledger, balances: Balance[], transfers: Transfer[]): 
   ];
 }
 
-function readiness(): Check[] {
-  const has = (path: string): boolean => existsSync(join(ROOT, path));
-  return [
-    { label: 'Act A — dev container', ok: has('.devcontainer/devcontainer.json') },
-    { label: 'Act A — multi-root workspace', ok: has('splitledger.code-workspace') },
-    { label: 'Act A — core refactored', ok: has('packages/core/src/splits.ts') },
-    { label: 'Act B — CI pipeline', ok: has('.github/workflows/ci.yml') },
-    {
-      label: 'Act B — security scans',
-      ok: has('.github/workflows/codeql.yml') && has('.github/dependabot.yml'),
-    },
-    {
-      label: 'Act B — release workflow',
-      ok: has('.github/workflows/release-please.yml') && has('.github/workflows/build-artifacts.yml'),
-    },
-  ];
+function devcontainer(): { ran: boolean; passedAt: string | null } {
+  const marker = join(ROOT, 'out/devcontainer-pass.json');
+  if (!existsSync(marker)) return { ran: false, passedAt: null };
+  try {
+    const info = JSON.parse(readFileSync(marker, 'utf8')) as { passedAt?: string };
+    return { ran: true, passedAt: info.passedAt ?? null };
+  } catch {
+    return { ran: false, passedAt: null };
+  }
 }
 
 function summary(ledger: Ledger): unknown {
@@ -69,7 +62,7 @@ function summary(ledger: Ledger): unknown {
     transfers,
     checks,
     ok: checks.every((c) => c.ok),
-    readiness: readiness(),
+    devcontainer: devcontainer(),
   };
 }
 
