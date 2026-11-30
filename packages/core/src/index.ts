@@ -107,6 +107,8 @@ export function computeBalances(members: Member[], expenses: Expense[]): Balance
 }
 
 export function settle(balances: Balance[]): Transfer[] {
+  const sum = balances.reduce((s, b) => s + b.netCents, 0);
+  if (sum !== 0) throw new Error(`Balances must sum to zero (got ${sum})`);
   const debtors = balances
     .filter((b) => b.netCents < 0)
     .map((b) => ({ id: b.memberId, amt: -b.netCents }))

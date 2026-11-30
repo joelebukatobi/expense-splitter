@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  applyTransfers,
   computeBalances,
   formatCents,
   parseAmount,
@@ -54,5 +55,27 @@ describe('splits and balances', () => {
       { from: 'c', to: 'a', amountCents: 300 },
       { from: 'b', to: 'a', amountCents: 200 },
     ]);
+  });
+});
+
+describe('settle guards', () => {
+  it('rejects balances that do not sum to zero', () => {
+    expect(() =>
+      settle([
+        { memberId: 'a', netCents: 100 },
+        { memberId: 'b', netCents: -50 },
+      ]),
+    ).toThrow(/sum to zero/);
+  });
+
+  it('applied transfers conserve the total and zero every balance', () => {
+    const balances = [
+      { memberId: 'a', netCents: 700 },
+      { memberId: 'b', netCents: -250 },
+      { memberId: 'c', netCents: -450 },
+    ];
+    const after = applyTransfers(balances, settle(balances));
+    expect(after.reduce((s, b) => s + b.netCents, 0)).toBe(0);
+    expect(after.every((b) => b.netCents === 0)).toBe(true);
   });
 });
