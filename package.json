@@ -1,0 +1,18 @@
+{
+  "name": "expense-splitter",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build": "npm run build -w @splitledger/core && npm run build -w @splitledger/cli",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "run:cli": "npm run build && node packages/cli/dist/main.js",
+    "verify": "npm run build && node packages/cli/dist/verify.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

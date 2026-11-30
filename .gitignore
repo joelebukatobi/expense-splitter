@@ -6,3 +6,8 @@ COMMITS.md
 
 # Internal docs / specs
 docs/
+
+node_modules/
+dist/
+out/
+coverage/
