@@ -1,0 +1,75 @@
+{
+  "folders": [
+    { "name": "core", "path": "packages/core" },
+    { "name": "cli", "path": "packages/cli" },
+    { "name": "web", "path": "packages/web" },
+    { "name": "github", "path": ".github" }
+  ],
+  "settings": {
+    "typescript.tsdk": "node_modules/typescript/lib"
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "build",
+        "type": "npm",
+        "script": "build",
+        "options": { "cwd": "${workspaceFolder:core}/../.." },
+        "group": "build",
+        "problemMatcher": ["$tsc"]
+      },
+      {
+        "label": "test",
+        "type": "npm",
+        "script": "test",
+        "options": { "cwd": "${workspaceFolder:core}/../.." },
+        "group": { "kind": "test", "isDefault": true }
+      },
+      {
+        "label": "run:cli",
+        "type": "npm",
+        "script": "run:cli",
+        "options": { "cwd": "${workspaceFolder:cli}/../.." }
+      },
+      {
+        "label": "verify",
+        "type": "npm",
+        "script": "verify",
+        "options": { "cwd": "${workspaceFolder:cli}/../.." }
+      },
+      {
+        "label": "web",
+        "type": "npm",
+        "script": "web",
+        "options": { "cwd": "${workspaceFolder:web}/../.." }
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "Debug core",
+        "preLaunchTask": "build",
+        "program": "${workspaceFolder:core}/dist/playground.js",
+        "cwd": "${workspaceFolder:core}",
+        "console": "integratedTerminal",
+        "skipFiles": ["<node_internals>/**"]
+      },
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "Debug CLI",
+        "preLaunchTask": "build",
+        "program": "${workspaceFolder:cli}/dist/main.js",
+        "args": ["../../fixtures/roommates-2026.json", "../../out"],
+        "cwd": "${workspaceFolder:cli}",
+        "console": "integratedTerminal",
+        "skipFiles": ["<node_internals>/**"]
+      }
+    ]
+  }
+}
