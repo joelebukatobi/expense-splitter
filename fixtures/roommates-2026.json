@@ -1,0 +1,30 @@
+{
+  "group": "Maple Street Roommates 2026",
+  "currency": "USD",
+  "members": [
+    { "id": "alex", "name": "Alex Rivera" },
+    { "id": "priya", "name": "Priya Nair" },
+    { "id": "sam", "name": "Sam Okafor" },
+    { "id": "jordan", "name": "Jordan Lee" }
+  ],
+  "expenses": [
+    { "id": "e1", "date": "2026-01-02", "category": "housing", "description": "January rent", "amountCents": 240000, "paidBy": "alex", "split": { "kind": "shares", "shares": { "alex": 2, "priya": 1, "sam": 1, "jordan": 1 } } },
+    { "id": "e2", "date": "2026-01-04", "category": "groceries", "description": "Costco run", "amountCents": 8423, "paidBy": "priya", "split": { "kind": "equal", "members": ["alex", "priya", "sam", "jordan"] } },
+    { "id": "e3", "date": "2026-01-05", "category": "utilities", "description": "Internet", "amountCents": 6000, "paidBy": "sam", "split": { "kind": "equal", "members": ["alex", "priya", "sam", "jordan"] } },
+    { "id": "e4", "date": "2026-01-06", "category": "utilities", "description": "Electric", "amountCents": 9345, "paidBy": "jordan", "split": { "kind": "equal", "members": ["alex", "priya", "sam", "jordan"] } },
+    { "id": "e5", "date": "2026-01-06", "category": "utilities", "description": "Water", "amountCents": 4110, "paidBy": "alex", "split": { "kind": "equal", "members": ["alex", "priya", "sam", "jordan"] } },
+    { "id": "e6", "date": "2026-01-08", "category": "dining", "description": "Thai dinner", "amountCents": 12750, "paidBy": "priya", "split": { "kind": "exact", "amounts": { "alex": 4250, "priya": 4250, "sam": 4250, "jordan": 0 } } },
+    { "id": "e7", "date": "2026-01-09", "category": "household", "description": "Cleaning supplies", "amountCents": 2380, "paidBy": "sam", "split": { "kind": "equal", "members": ["alex", "priya", "sam", "jordan"] } },
+    { "id": "e8", "date": "2026-01-10", "category": "groceries", "description": "Grocery refund", "amountCents": -1200, "paidBy": "priya", "split": { "kind": "equal", "members": ["alex", "priya", "sam", "jordan"] } },
+    { "id": "e9", "date": "2026-01-11", "category": "subscriptions", "description": "Streaming plan", "amountCents": 1799, "paidBy": "jordan", "split": { "kind": "equal", "members": ["alex", "priya", "sam", "jordan"] } },
+    { "id": "e10", "date": "2026-01-12", "category": "dining", "description": "Late takeout", "amountCents": 6130, "paidBy": "alex", "split": { "kind": "percent", "percents": { "alex": 40, "priya": 30, "sam": 20, "jordan": 10 } } },
+    { "id": "e11", "date": "2026-01-14", "category": "household", "description": "Shower repair", "amountCents": 15500, "paidBy": "sam", "split": { "kind": "shares", "shares": { "alex": 1, "priya": 1, "sam": 2, "jordan": 1 } } },
+    { "id": "e12", "date": "2026-01-17", "category": "social", "description": "Birthday party snacks", "amountCents": 7750, "paidBy": "jordan", "split": { "kind": "equal", "members": ["alex", "priya", "sam", "jordan"] } },
+    { "id": "e13", "date": "2026-01-18", "category": "transport", "description": "Airport gas", "amountCents": 3220, "paidBy": "sam", "split": { "kind": "exact", "amounts": { "sam": 3220 } } },
+    { "id": "e14", "date": "2026-01-19", "category": "utilities", "description": "Internet credit", "amountCents": -2000, "paidBy": "sam", "split": { "kind": "equal", "members": ["alex", "priya", "sam", "jordan"] } },
+    { "id": "e15", "date": "2026-01-21", "category": "furniture", "description": "Living room shelf", "amountCents": 45000, "paidBy": "alex", "split": { "kind": "shares", "shares": { "alex": 2, "priya": 2, "sam": 1, "jordan": 1 } } },
+    { "id": "e16", "date": "2026-01-24", "category": "groceries", "description": "Weekly shop", "amountCents": 9120, "paidBy": "priya", "split": { "kind": "equal", "members": ["alex", "priya", "sam", "jordan"] } },
+    { "id": "e17", "date": "2026-01-27", "category": "dining", "description": "Taco night", "amountCents": 9800, "paidBy": "jordan", "split": { "kind": "percent", "percents": { "alex": 25, "priya": 25, "sam": 25, "jordan": 25 } } },
+    { "id": "e18", "date": "2026-01-31", "category": "household", "description": "Mop and bucket", "amountCents": 1450, "paidBy": "sam", "split": { "kind": "equal", "members": ["alex", "priya", "sam", "jordan"] } }
+  ]
+}

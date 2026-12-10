@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SplitLedger</title>
+    <style>
+      :root {
+        --bg: #f6f7f9;
+        --card: #ffffff;
+        --ink: #1d2330;
+        --muted: #6b7280;
+        --line: #e5e7eb;
+        --green: #15803d;
+        --red: #b42318;
+        --accent: #334155;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      }
+      main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+      header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+      h1 { font-size: 26px; margin: 0; letter-spacing: -0.02em; }
+      .sub { color: var(--muted); margin: 0 0 20px; }
+      .tabs { display: flex; gap: 8px; margin: 20px 0; }
+      .tabs button {
+        border: 1px solid var(--line); background: var(--card); color: var(--muted);
+        padding: 7px 14px; border-radius: 999px; cursor: pointer; font: inherit;
+      }
+      .tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+      .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 14px; }
+      .row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+      .row:last-child { border-bottom: 0; }
+      .pos { color: var(--green); font-variant-numeric: tabular-nums; }
+      .neg { color: var(--red); font-variant-numeric: tabular-nums; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+      th { font-weight: 600; color: var(--muted); font-size: 13px; }
+      td.amount { text-align: right; font-variant-numeric: tabular-nums; }
+      .muted { color: var(--muted); }
+      @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>SplitLedger</h1>
+        <span class="muted" id="group"></span>
+      </header>
+      <p class="sub">Split group expenses in integer cents, then settle up with the fewest transfers.</p>
+
+      <div class="tabs" role="group" aria-label="Fixture">
+        <button data-fixture="roommates" aria-pressed="true">Roommates</button>
+        <button data-fixture="trip" aria-pressed="false">Marrakech trip</button>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Balances</h2>
+          <div id="balances"></div>
+        </section>
+        <section class="card">
+          <h2>Settlement</h2>
+          <table>
+            <thead><tr><th>From</th><th>To</th><th class="amount">Amount</th></tr></thead>
+            <tbody id="settlement"></tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const dollars = (cents) =>
+        (cents < 0 ? '-' : '') + '$' + (Math.abs(cents) / 100).toFixed(2);
+      const nameOf = (members, id) => (members.find((m) => m.id === id) || {}).name || id;
+
+      function addRow(parent, left, right, cls) {
+        const row = document.createElement('div');
+        row.className = 'row';
+        const l = document.createElement('span');
+        l.textContent = left;
+        const r = document.createElement('span');
+        r.className = cls;
+        r.textContent = right;
+        row.append(l, r);
+        parent.appendChild(row);
+      }
+
+      function render(data) {
+        document.getElementById('group').textContent = data.group;
+
+        const balances = document.getElementById('balances');
+        balances.textContent = '';
+        for (const b of data.balances) {
+          addRow(
+            balances,
+            nameOf(data.members, b.memberId),
+            dollars(b.netCents),
+            b.netCents < 0 ? 'neg' : 'pos'
+          );
+        }
+
+        const settlement = document.getElementById('settlement');
+        settlement.textContent = '';
+        if (data.transfers.length === 0) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 3;
+          td.className = 'muted';
+          td.textContent = 'Everyone is settled up.';
+          tr.appendChild(td);
+          settlement.appendChild(tr);
+        } else {
+          for (const t of data.transfers) {
+            const tr = document.createElement('tr');
+            const from = document.createElement('td');
+            from.textContent = nameOf(data.members, t.from);
+            const to = document.createElement('td');
+            to.textContent = nameOf(data.members, t.to);
+            const amount = document.createElement('td');
+            amount.className = 'amount';
+            amount.textContent = dollars(t.amountCents);
+            tr.append(from, to, amount);
+            settlement.appendChild(tr);
+          }
+        }
+      }
+
+      let fixture = 'roommates';
+      document.querySelectorAll('[data-fixture]').forEach((button) => {
+        button.addEventListener('click', () => {
+          fixture = button.dataset.fixture;
+          document.querySelectorAll('[data-fixture]').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === button));
+          });
+          load();
+        });
+      });
+
+      async function load() {
+        const res = await fetch('/api/summary?fixture=' + encodeURIComponent(fixture));
+        if (!res.ok) return;
+        render(await res.json());
+      }
+
+      load();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+# Local agent/handoff scaffolding (not part of the shipped project)
+AGENTS.md
+CLAUDE.md
+HANDOFF.md
+COMMITS.md
+
+# Internal docs / specs
+docs/
+
+node_modules/
+dist/
+out/
+coverage/
